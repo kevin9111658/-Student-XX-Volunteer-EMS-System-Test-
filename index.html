@@ -12,18 +12,39 @@
     .card { max-width: 1080px; margin: 0 auto 16px; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
     h2 { margin-top: 0; color: #b71c1c; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
     h3 { margin-top: 0; color: #333; font-size: 18px; }
-    input, select { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; background: #fff; }
+    input[type="text"], input[type="password"], input[type="datetime-local"], select { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; background: #fff; }
     button { padding: 12px 16px; border-radius: 8px; border: none; color: #fff; font-weight: bold; cursor: pointer; font-size: 16px; transition: opacity 0.2s; }
     button:hover { opacity: 0.9; }
     button:disabled { background: #9e9e9e !important; cursor: not-allowed; opacity: 0.65; }
+    .top-btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn-login { background: #b71c1c; width: 100%; margin-top: 8px; }
+    .btn-pwd { background: #455a64; font-size: 14px; padding: 8px 14px; }
     .btn-logout { background: #616161; font-size: 14px; padding: 8px 14px; }
     .btn-refresh { background: #1565c0; font-size: 13px; padding: 6px 12px; }
     .punch-group { display: flex; gap: 12px; margin: 16px 0; }
     .btn-in { background: #2e7d32; flex: 1; font-size: 18px; padding: 16px; }
     .btn-out { background: #d84315; flex: 1; font-size: 18px; padding: 16px; }
 
-    /* 登入頁中華分隊廳舍圖片展示框（放大版） */
+    /* 保持登入核取方塊 */
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0 4px;
+      font-size: 14px;
+      color: #444;
+      cursor: pointer;
+      user-select: none;
+    }
+    .remember-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: #b71c1c;
+      cursor: pointer;
+    }
+
+    /* 登入頁廳舍圖片展示框 */
     .station-img-wrap {
       width: 100%;
       border-radius: 10px;
@@ -73,21 +94,23 @@
       font-size: 13px;
       color: #555;
     }
-    .sync-indicator {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .sync-indicator { display: inline-flex; align-items: center; gap: 6px; }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #2e7d32; display: inline-block; }
+    .sync-dot.syncing { background: #ef6c00; animation: pulse 1s infinite; }
+
+    /* 個人修改密碼區塊 */
+    .self-pwd-box {
+      background: #f5f7fa;
+      border: 1px solid #cfd8dc;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 14px 0;
     }
-    .sync-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #2e7d32;
-      display: inline-block;
-    }
-    .sync-dot.syncing {
-      background: #ef6c00;
-      animation: pulse 1s infinite;
+    .self-pwd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
     }
 
     /* 個人協勤中即時狀態卡片 */
@@ -99,34 +122,14 @@
       margin: 16px 0;
       color: #1b5e20;
     }
-    .duty-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 18px;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-    .pulse-dot {
-      width: 12px;
-      height: 12px;
-      background-color: #2e7d32;
-      border-radius: 50%;
-      display: inline-block;
-      animation: pulse 1.5s infinite;
-    }
+    .duty-header { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: bold; margin-bottom: 8px; }
+    .pulse-dot { width: 12px; height: 12px; background-color: #2e7d32; border-radius: 50%; display: inline-block; animation: pulse 1.5s infinite; }
     @keyframes pulse {
       0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.7); }
       70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(46, 125, 50, 0); }
       100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
     }
-    .live-timer {
-      font-size: 26px;
-      font-weight: bold;
-      color: #0d3b12;
-      margin: 6px 0;
-      font-variant-numeric: tabular-nums;
-    }
+    .live-timer { font-size: 26px; font-weight: bold; color: #0d3b12; margin: 6px 0; font-variant-numeric: tabular-nums; }
     .live-hours-sub { font-size: 15px; color: #2e7d32; font-weight: bold; }
 
     /* 幹部專屬：全隊目前協勤中人員總覽 */
@@ -137,35 +140,12 @@
       padding: 16px;
       margin: 16px 0;
     }
-    .leader-panel-title {
-      font-weight: bold;
-      color: #1b5e20;
-      font-size: 16px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .active-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 10px;
-    }
-    .active-member-card {
-      background: #fff;
-      border-left: 4px solid #2e7d32;
-      border-radius: 6px;
-      padding: 10px 12px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-      font-size: 14px;
-    }
-    .member-live-time {
-      font-weight: bold;
-      color: #2e7d32;
-      font-size: 15px;
-      margin-top: 4px;
-      font-variant-numeric: tabular-nums;
-    }
+    .leader-panel-title { font-weight: bold; color: #1b5e20; font-size: 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .active-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+    .active-member-card { background: #fff; border-left: 4px solid #2e7d32; border-radius: 6px; padding: 10px 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); font-size: 14px; }
+    .active-member-card.overtime { border-left: 4px solid #e65100; background: #fff8e1; }
+    .overtime-tag { display: inline-block; background: #e65100; color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 4px; margin-top: 4px; font-weight: bold; }
+    .member-live-time { font-weight: bold; color: #2e7d32; font-size: 15px; margin-top: 4px; font-variant-numeric: tabular-nums; }
 
     /* 幹部專屬：人員名單線上管理面板 */
     .admin-manage-panel {
@@ -175,28 +155,21 @@
       padding: 16px;
       margin: 16px 0;
     }
-    .admin-header-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .admin-title { font-weight: bold; color: #0d47a1; font-size: 16px; }
-    .btn-toggle-admin { background: #1565c0; font-size: 14px; padding: 8px 14px; }
-    .admin-form-box {
-      background: #fff;
-      border: 1px solid #bbdefb;
-      border-radius: 8px;
+    .log-manage-panel {
+      background: #fff8e1;
+      border: 1px solid #ffcc80;
+      border-radius: 10px;
       padding: 16px;
-      margin-top: 12px;
+      margin: 16px 0;
     }
-    .admin-form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-      align-items: end;
-    }
+    .admin-header-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .admin-title { font-weight: bold; color: #0d47a1; font-size: 16px; }
+    .log-title { font-weight: bold; color: #e65100; font-size: 16px; }
+    .btn-toggle-admin { background: #1565c0; font-size: 14px; padding: 8px 14px; }
+    .btn-toggle-log { background: #ef6c00; font-size: 14px; padding: 8px 14px; }
+    .admin-form-box { background: #fff; border: 1px solid #bbdefb; border-radius: 8px; padding: 16px; margin-top: 12px; }
+    .log-form-box { background: #fff; border: 1px solid #ffe0b2; border-radius: 8px; padding: 16px; margin-top: 12px; }
+    .admin-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; align-items: end; }
     .form-field label { display: block; font-size: 13px; font-weight: bold; color: #37474f; margin-bottom: 2px; }
     .form-field input, .form-field select { margin: 4px 0; padding: 10px; font-size: 15px; }
     .admin-form-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
@@ -205,6 +178,20 @@
     .btn-sm-edit { background: #0277bd; padding: 5px 10px; font-size: 13px; margin-right: 4px; }
     .btn-sm-del { background: #c62828; padding: 5px 10px; font-size: 13px; }
     .admin-table th { background: #1565c0; }
+    .log-table th { background: #e65100; }
+
+    /* 統計區塊標題列與報表匯出按鈕 */
+    .stats-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .export-btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-export-csv { background: #00695c; font-size: 13px; padding: 8px 12px; }
+    .btn-export-print { background: #37474f; font-size: 13px; padding: 8px 12px; }
 
     .alert { padding: 14px; border-radius: 8px; margin: 10px 0; font-size: 14px; line-height: 1.6; }
     .alert-warn { background: #fff3e0; border-left: 5px solid #ef6c00; color: #e65100; }
@@ -225,7 +212,7 @@
 </head>
 <body>
 
-  <!-- 登入畫面 -->
+  <!-- 登入畫面（支援手機密碼管理器自動記憶與帶入帳密） -->
   <div id="loginBox" class="card" style="max-width: 680px; margin-top: 20px;">
     <h2>XX分隊救護義消簽到退與協勤系統</h2>
 
@@ -237,24 +224,58 @@
       <span>系統日期時間</span>
       <span class="sysClockDisplay">--</span>
     </div>
-    <input type="text" id="account" placeholder="請輸入帳號" autocomplete="username" maxlength="32">
-    <input type="password" id="password" placeholder="請輸入密碼" autocomplete="current-password" maxlength="64" onkeydown="if(event.key==='Enter') login()">
-    <button id="loginBtn" class="btn-login" onclick="login()">登入系統</button>
+
+    <form id="loginForm" onsubmit="event.preventDefault(); login();">
+      <input type="text" id="account" name="username" placeholder="請輸入帳號" autocomplete="username" maxlength="32" required>
+      <input type="password" id="password" name="password" placeholder="請輸入密碼" autocomplete="current-password" maxlength="64" required>
+      <label class="remember-row">
+        <input type="checkbox" id="rememberMe" checked>
+        <span>保持登入狀態（7 天內開啟免重複輸入，公用手機請取消勾選）</span>
+      </label>
+      <button type="submit" id="loginBtn" class="btn-login">登入系統</button>
+    </form>
+
     <div id="loginLoading" class="hidden" style="text-align:center; color:#666; font-size:14px; margin-top:10px;">安全驗證與載入中...</div>
-    <div class="security-note">已啟用憑證簽章驗證、登出即時作廢與防暴力破解鎖定保護</div>
+    <div class="security-note">支援手機自動儲存帳號密碼｜已啟用憑證簽章驗證與防暴力破解保護</div>
   </div>
 
   <!-- 主操作與統計畫面 -->
   <div id="mainBox" class="card hidden">
     <h2>
       <span id="welcomeTitle">歡迎</span>
-      <button class="btn-logout" onclick="logout()">登出 / 切換人員</button>
+      <div class="top-btn-group">
+        <button class="btn-pwd" onclick="toggleSelfPwdBox()">修改個人密碼</button>
+        <button class="btn-logout" onclick="logout()">登出 / 切換人員</button>
+      </div>
     </h2>
     <div class="sys-clock-bar">
       <span>目前系統日期及時間</span>
       <span class="sysClockDisplay">--</span>
     </div>
     <div style="color: #555; font-size: 14px;" id="userMeta"></div>
+
+    <!-- 個人修改密碼折疊區（修改成功後將自動強制登出） -->
+    <div id="selfPwdBox" class="self-pwd-box hidden">
+      <div style="font-weight: bold; color: #37474f;">修改個人登入密碼（變更完成後將自動登出，請以新密碼重新登入）</div>
+      <div class="self-pwd-grid">
+        <div class="form-field">
+          <label for="oldPwdInput">目前舊密碼</label>
+          <input type="password" id="oldPwdInput" placeholder="請輸入目前密碼" autocomplete="current-password" maxlength="64">
+        </div>
+        <div class="form-field">
+          <label for="newPwdInput">設定新密碼（至少 4 碼）</label>
+          <input type="password" id="newPwdInput" placeholder="請輸入新密碼" autocomplete="new-password" maxlength="64">
+        </div>
+        <div class="form-field">
+          <label for="confirmPwdInput">再次確認新密碼</label>
+          <input type="password" id="confirmPwdInput" placeholder="請再次輸入新密碼" autocomplete="new-password" maxlength="64">
+        </div>
+      </div>
+      <div class="admin-form-actions">
+        <button id="btnChangeSelfPwd" class="btn-save-user" onclick="submitSelfPassword()">確認變更密碼</button>
+        <button class="btn-cancel-edit" onclick="toggleSelfPwdBox(false)">取消</button>
+      </div>
+    </div>
 
     <!-- 每 30 秒自動同步狀態列 -->
     <div class="sync-bar">
@@ -283,7 +304,7 @@
 
     <div id="loadingBar" class="hidden">安全連線處理中...</div>
 
-    <!-- 幹部專屬：全隊目前協勤中人員總覽 -->
+    <!-- 幹部專屬：全隊目前協勤中人員總覽（含超時 12H 未簽退提醒） -->
     <div id="leaderActivePanel" class="leader-panel hidden">
       <div class="leader-panel-title">
         <span class="pulse-dot"></span>
@@ -292,10 +313,44 @@
       <div id="leaderActiveList" class="active-grid"></div>
     </div>
 
+    <!-- 幹部專屬：漏打卡補登與異常紀錄修正面板 -->
+    <div id="logManagePanel" class="log-manage-panel hidden">
+      <div class="admin-header-bar">
+        <span class="log-title">幹部打卡補登與異常紀錄修正（漏簽退補登 / 修改時間 / 刪除）</span>
+        <button id="btnToggleLogPanel" class="btn-toggle-log" onclick="toggleLogBody()">展開打卡補登與明細</button>
+      </div>
+
+      <div id="logManageBody" class="hidden">
+        <div class="log-form-box">
+          <div style="font-weight: bold; color: #e65100; margin-bottom: 8px;" id="logFormTitle">補登協勤打卡紀錄</div>
+          <div class="admin-form-grid">
+            <div class="form-field">
+              <label for="lAccount">選擇協勤人員</label>
+              <select id="lAccount"></select>
+            </div>
+            <div class="form-field">
+              <label for="lCheckIn">簽到日期與時間</label>
+              <input type="datetime-local" id="lCheckIn">
+            </div>
+            <div class="form-field">
+              <label for="lCheckOut" id="lCheckOutLabel">簽退日期與時間</label>
+              <input type="datetime-local" id="lCheckOut">
+            </div>
+          </div>
+          <div class="admin-form-actions">
+            <button id="btnSaveLog" class="btn-save-user" onclick="submitLogForm()">確認補登紀錄</button>
+            <button id="btnCancelLogEdit" class="btn-cancel-edit hidden" onclick="resetLogForm()">取消修正（切回新增補登）</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" id="adminLogsTableWrap"></div>
+      </div>
+    </div>
+
     <!-- 幹部專屬：人員名單線上新增 / 修改 / 刪除管理面板 -->
     <div id="adminManagePanel" class="admin-manage-panel hidden">
       <div class="admin-header-bar">
-        <span class="admin-title">幹部人員名單管理（新增 / 修改 / 刪除）</span>
+        <span class="admin-title" id="adminPanelTitle">幹部人員名單管理（新增 / 修改 / 刪除）</span>
         <button id="btnToggleAdmin" class="btn-toggle-admin" onclick="toggleAdminBody()">展開人員管理</button>
       </div>
 
@@ -326,9 +381,9 @@
               <label for="mJoinYM">入隊年月（YYYY:MM）</label>
               <input type="text" id="mJoinYM" placeholder="例如：2027:01" maxlength="16">
             </div>
-            <div class="form-field">
+            <div class="form-field" id="mPasswordFieldWrap">
               <label for="mPassword" id="mPasswordLabel">初始密碼（至少 4 碼）</label>
-              <input type="password" id="mPassword" placeholder="輸入密碼" maxlength="64">
+              <input type="password" id="mPassword" placeholder="輸入密碼" autocomplete="new-password" maxlength="64">
             </div>
           </div>
           <div class="admin-form-actions">
@@ -342,7 +397,13 @@
     </div>
 
     <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
-    <h3><span id="statsSectionTitle">協勤時數與補助資格檢核</span>（<span id="currentYearLabel"></span> 年度）</h3>
+    <div class="stats-header-bar">
+      <h3 style="margin: 0;"><span id="statsSectionTitle">協勤時數與補助資格檢核</span>（<span id="currentYearLabel"></span> 年度）</h3>
+      <div class="export-btn-group">
+        <button class="btn-export-csv" onclick="exportStatsCsv()">匯出 CSV 報表</button>
+        <button class="btn-export-print" onclick="printOfficialReport()">列印 / 另存 PDF 核章報表</button>
+      </div>
+    </div>
     <div id="ruleNotice"></div>
 
     <div class="table-wrap" id="tableContainer"></div>
@@ -352,6 +413,8 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbxIxOktdajumE-BCelIurDqmKHFoOB0VnSedgK6Y96rdVzGvBKuYI4GFI69d8yvp7EXKw/exec";
     const LEADER_ROLES = ["分隊長", "副分隊長", "小隊長", "副小隊長", "管理員"];
     const AUTO_REFRESH_MS = 30000;
+    const STORAGE_TOKEN_KEY = "ems_duty_session_token_v1";
+    const STORAGE_LAST_ACC_KEY = "ems_duty_last_account_v1";
 
     let currentUser = null;
     let sessionToken = "";
@@ -360,7 +423,9 @@
     let activeCheckInDate = null;
     let currentDashboardRows = [];
     let currentManageUsers = [];
+    let currentRecentLogs = [];
     let editingAccount = null;
+    let editingLogId = null;
     let isBusy = false;
 
     function escapeHtml(str) {
@@ -374,6 +439,33 @@
 
     function isLeader(role) {
       return LEADER_ROLES.includes(String(role || "").trim());
+    }
+
+    function isAdmin(role) {
+      return String(role || "").trim() === "管理員";
+    }
+
+    function saveStoredSession(token, account) {
+      try {
+        if (account) localStorage.setItem(STORAGE_LAST_ACC_KEY, account);
+        if (token) {
+          localStorage.setItem(STORAGE_TOKEN_KEY, token);
+        } else {
+          localStorage.removeItem(STORAGE_TOKEN_KEY);
+        }
+      } catch (e) {}
+    }
+
+    function clearStoredToken() {
+      try {
+        localStorage.removeItem(STORAGE_TOKEN_KEY);
+      } catch (e) {}
+    }
+
+    function getLocalDatetimeInputNow() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
     }
 
     function formatSystemDateTime(now) {
@@ -396,6 +488,10 @@
       document.getElementById("loginBtn").disabled = isLoading;
       const saveBtn = document.getElementById("btnSaveUser");
       if (saveBtn) saveBtn.disabled = isLoading;
+      const saveLogBtn = document.getElementById("btnSaveLog");
+      if (saveLogBtn) saveLogBtn.disabled = isLoading;
+      const selfPwdBtn = document.getElementById("btnChangeSelfPwd");
+      if (selfPwdBtn) selfPwdBtn.disabled = isLoading;
       if (isLoading) {
         document.getElementById("btnIn").disabled = true;
         document.getElementById("btnOut").disabled = true;
@@ -468,7 +564,33 @@
       globalTimerInterval = setInterval(tick, 1000);
     }
 
-    window.addEventListener("DOMContentLoaded", startGlobalLiveClock);
+    window.addEventListener("DOMContentLoaded", async () => {
+      startGlobalLiveClock();
+      try {
+        const lastAcc = localStorage.getItem(STORAGE_LAST_ACC_KEY);
+        if (lastAcc) {
+          document.getElementById("account").value = lastAcc;
+        }
+        const savedToken = localStorage.getItem(STORAGE_TOKEN_KEY);
+        if (savedToken) {
+          const res = await callApi({ action: "sync", token: savedToken });
+          if (res.status === "success" && res.user) {
+            currentUser = res.user;
+            sessionToken = savedToken;
+            resetUserForm();
+            resetLogForm();
+            toggleSelfPwdBox(false);
+            document.getElementById("loginBox").classList.add("hidden");
+            document.getElementById("mainBox").classList.remove("hidden");
+            renderDashboard(res);
+            updateSyncTimestamp();
+            startAutoRefresh();
+          } else {
+            clearStoredToken();
+          }
+        }
+      } catch (e) {}
+    });
 
     function startAutoRefresh() {
       stopAutoRefresh();
@@ -547,6 +669,7 @@
     async function login() {
       const accountInput = document.getElementById("account");
       const passwordInput = document.getElementById("password");
+      const rememberChecked = document.getElementById("rememberMe").checked;
       const account = accountInput.value.trim();
       const password = passwordInput.value.trim();
 
@@ -566,13 +689,18 @@
       if (res.status === "success" && res.token) {
         currentUser = res.user;
         sessionToken = res.token;
+
+        if (rememberChecked) {
+          saveStoredSession(res.token, currentUser.account);
+        } else {
+          clearStoredToken();
+        }
+
         resetUserForm();
-        const canViewAll = res.isLeader || isLeader(currentUser.role);
+        resetLogForm();
+        toggleSelfPwdBox(false);
         document.getElementById("loginBox").classList.add("hidden");
         document.getElementById("mainBox").classList.remove("hidden");
-        document.getElementById("welcomeTitle").innerText = `${currentUser.name}（${currentUser.role}）`;
-        document.getElementById("userMeta").innerText = `帳號：${currentUser.account} ｜ 入隊年月：${currentUser.joinYearMonth || "未設定"}${canViewAll ? " ｜ 權限：幹部全隊檢視與人員管理" : ""}`;
-        document.getElementById("statsSectionTitle").innerText = canViewAll ? "全隊協勤時數與補助資格檢核" : "個人協勤時數與補助資格檢核";
 
         renderDashboard(res);
         updateSyncTimestamp();
@@ -584,28 +712,87 @@
 
     function logout(skipServerRevoke) {
       const tokenToRevoke = sessionToken;
+      const keepAcc = currentUser ? currentUser.account : "";
       stopAutoRefresh();
+      clearStoredToken();
       activeCheckInDate = null;
       currentUser = null;
       sessionToken = "";
       currentManageUsers = [];
+      currentRecentLogs = [];
       resetUserForm();
-      document.getElementById("account").value = "";
+      resetLogForm();
+      toggleSelfPwdBox(false);
+      document.getElementById("account").value = keepAcc;
       document.getElementById("password").value = "";
       document.getElementById("activeDutyBox").classList.add("hidden");
       document.getElementById("leaderActivePanel").classList.add("hidden");
+      document.getElementById("logManagePanel").classList.add("hidden");
+      document.getElementById("logManageBody").classList.add("hidden");
+      document.getElementById("btnToggleLogPanel").innerText = "展開打卡補登與明細";
       document.getElementById("adminManagePanel").classList.add("hidden");
       document.getElementById("adminManageBody").classList.add("hidden");
       document.getElementById("btnToggleAdmin").innerText = "展開人員管理";
       document.getElementById("mainBox").classList.add("hidden");
       document.getElementById("loginBox").classList.remove("hidden");
 
-      // 通知後端立即作廢該憑證（防止登出後憑證被重放使用）
       if (!skipServerRevoke && tokenToRevoke) {
         fetch(API_URL, {
           method: "POST",
           body: JSON.stringify({ action: "logout", token: tokenToRevoke })
         }).catch(() => {});
+      }
+    }
+
+    // === 個人修改自己的密碼（成功後強制自動登出） ===
+    function toggleSelfPwdBox(forceState) {
+      const box = document.getElementById("selfPwdBox");
+      const shouldShow = (typeof forceState === "boolean") ? forceState : box.classList.contains("hidden");
+      box.classList.toggle("hidden", !shouldShow);
+      if (!shouldShow) {
+        document.getElementById("oldPwdInput").value = "";
+        document.getElementById("newPwdInput").value = "";
+        document.getElementById("confirmPwdInput").value = "";
+      }
+    }
+
+    async function submitSelfPassword() {
+      if (!sessionToken) return;
+      const oldPassword = document.getElementById("oldPwdInput").value.trim();
+      const newPassword = document.getElementById("newPwdInput").value.trim();
+      const confirmPassword = document.getElementById("confirmPwdInput").value.trim();
+
+      if (!oldPassword || !newPassword || !confirmPassword) {
+        alert("請完整填寫舊密碼與兩次新密碼！");
+        return;
+      }
+      if (newPassword.length < 4) {
+        alert("新密碼長度至少需 4 碼以上！");
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        alert("兩次輸入的新密碼不一致，請重新確認！");
+        return;
+      }
+
+      const res = await callApi({
+        action: "change_own_password",
+        token: sessionToken,
+        oldPassword,
+        newPassword
+      });
+
+      if (res.status === "unauthorized") {
+        alert(res.message);
+        logout(true);
+        return;
+      }
+
+      if (res.status === "success") {
+        alert(res.message);
+        logout(true);
+      } else {
+        alert(res.message || "密碼修改失敗！");
       }
     }
 
@@ -636,6 +823,166 @@
       }
     }
 
+    // === 幹部漏打卡補登與異常紀錄修正操作 ===
+    function toggleLogBody() {
+      const body = document.getElementById("logManageBody");
+      const btn = document.getElementById("btnToggleLogPanel");
+      const isHidden = body.classList.contains("hidden");
+      body.classList.toggle("hidden", !isHidden);
+      btn.innerText = isHidden ? "收合打卡補登與明細" : "展開打卡補登與明細";
+    }
+
+    function populateLogUserDropdown() {
+      const sel = document.getElementById("lAccount");
+      if (!sel) return;
+      const prevVal = sel.value;
+      sel.innerHTML = currentManageUsers.map(u =>
+        `<option value="${escapeHtml(u.account)}">${escapeHtml(u.name)}（${escapeHtml(u.role)} / ${escapeHtml(u.account)}）</option>`
+      ).join("");
+      if (prevVal && currentManageUsers.some(u => u.account === prevVal)) {
+        sel.value = prevVal;
+      }
+    }
+
+    function startEditLog(logId) {
+      const target = currentRecentLogs.find(l => l.logId === logId);
+      if (!target) return;
+
+      editingLogId = target.logId;
+      document.getElementById("logFormTitle").innerText = `修正打卡紀錄（${target.name}｜編號：${target.logId}）`;
+      const accSel = document.getElementById("lAccount");
+      accSel.value = target.account;
+      accSel.disabled = true;
+      document.getElementById("lCheckIn").value = target.checkInInput || "";
+      // 若該筆為漏簽退紀錄，預設帶入目前時間方便幹部一鍵補簽退
+      document.getElementById("lCheckOut").value = target.checkOutInput || getLocalDatetimeInputNow();
+      document.getElementById("lCheckOutLabel").innerText = target.isUnfinished
+        ? "補填簽退日期與時間（已預填現在時間）"
+        : "簽退日期與時間（留空代表協勤中）";
+      document.getElementById("btnSaveLog").innerText = "儲存打卡修正";
+      document.getElementById("btnCancelLogEdit").classList.remove("hidden");
+      document.getElementById("logManageBody").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function resetLogForm() {
+      editingLogId = null;
+      document.getElementById("logFormTitle").innerText = "補登協勤打卡紀錄";
+      const accSel = document.getElementById("lAccount");
+      if (accSel) accSel.disabled = false;
+      document.getElementById("lCheckIn").value = "";
+      document.getElementById("lCheckOut").value = "";
+      document.getElementById("lCheckOutLabel").innerText = "簽退日期與時間";
+      document.getElementById("btnSaveLog").innerText = "確認補登紀錄";
+      document.getElementById("btnCancelLogEdit").classList.add("hidden");
+    }
+
+    async function submitLogForm() {
+      if (!sessionToken) return;
+      const targetAccount = document.getElementById("lAccount").value;
+      const checkInTime = document.getElementById("lCheckIn").value.trim();
+      const checkOutTime = document.getElementById("lCheckOut").value.trim();
+
+      if (!targetAccount || !checkInTime) {
+        alert("請選擇協勤人員並填寫簽到時間！");
+        return;
+      }
+      if (!editingLogId && !checkOutTime) {
+        alert("新增補登紀錄時，請同時填寫簽退時間！");
+        return;
+      }
+
+      const action = editingLogId ? "admin_update_log" : "admin_add_log";
+      const res = await callApi({
+        action,
+        token: sessionToken,
+        logId: editingLogId || "",
+        targetAccount,
+        checkInTime,
+        checkOutTime
+      });
+
+      if (res.status === "unauthorized") {
+        alert(res.message);
+        logout(true);
+        return;
+      }
+
+      if (res.status === "success") {
+        resetLogForm();
+        renderDashboard(res);
+        updateSyncTimestamp();
+        alert(res.message);
+      } else {
+        alert(res.message || "打卡紀錄處理失敗！");
+      }
+    }
+
+    async function deleteLogRecord(logId, name, checkInDisplay) {
+      if (!sessionToken) return;
+      if (!confirm(`確定要刪除「${name}」在 ${checkInDisplay} 的這筆打卡紀錄嗎？\n刪除後將自動重新計算年度與月統計時數。`)) {
+        return;
+      }
+
+      const res = await callApi({
+        action: "admin_delete_log",
+        token: sessionToken,
+        logId
+      });
+
+      if (res.status === "unauthorized") {
+        alert(res.message);
+        logout(true);
+        return;
+      }
+
+      if (res.status === "success") {
+        if (editingLogId === logId) resetLogForm();
+        renderDashboard(res);
+        updateSyncTimestamp();
+        alert(res.message);
+      } else {
+        alert(res.message || "刪除打卡紀錄失敗！");
+      }
+    }
+
+    function renderRecentLogsTable() {
+      const wrap = document.getElementById("adminLogsTableWrap");
+      if (!wrap) return;
+
+      if (!currentRecentLogs || currentRecentLogs.length === 0) {
+        wrap.innerHTML = `<div style="padding: 12px; color: #666;">目前尚無打卡明細紀錄</div>`;
+        return;
+      }
+
+      let html = `<table class="log-table"><thead><tr>
+        <th>姓名</th><th>職別</th><th>簽到時間</th><th>簽退時間</th><th>時數</th><th>操作</th>
+      </tr></thead><tbody>`;
+
+      currentRecentLogs.forEach(item => {
+        const outCell = item.isUnfinished
+          ? `<span class="badge-warn">尚未簽退（可點修正補簽退）</span>`
+          : escapeHtml(item.checkOutDisplay);
+        const hrsCell = item.isUnfinished
+          ? `<span style="color:#d84315; font-weight:bold;">進行中</span>`
+          : `<b>${escapeHtml(Number(item.hours).toFixed(2))}</b>`;
+
+        html += `<tr>
+          <td><b>${escapeHtml(item.name)}</b></td>
+          <td>${escapeHtml(item.role)}</td>
+          <td>${escapeHtml(item.checkInDisplay)}</td>
+          <td>${outCell}</td>
+          <td>${hrsCell}</td>
+          <td>
+            <button class="btn-sm-edit" onclick="startEditLog('${escapeHtml(item.logId)}')">${item.isUnfinished ? "補簽退 / 修正" : "修正"}</button>
+            <button class="btn-sm-del" onclick="deleteLogRecord('${escapeHtml(item.logId)}', '${escapeHtml(item.name)}', '${escapeHtml(item.checkInDisplay)}')">刪除</button>
+          </td>
+        </tr>`;
+      });
+
+      html += `</tbody></table>`;
+      wrap.innerHTML = html;
+    }
+
     // === 幹部人員名單管理操作 ===
     function toggleAdminBody() {
       const body = document.getElementById("adminManageBody");
@@ -649,6 +996,7 @@
       const target = currentManageUsers.find(u => u.account === acc);
       if (!target) return;
 
+      const operatorIsAdmin = currentUser && isAdmin(currentUser.role);
       editingAccount = target.account;
       document.getElementById("adminFormTitle").innerText = `修改人員資料（帳號：${target.account}）`;
       const accInput = document.getElementById("mAccount");
@@ -668,7 +1016,15 @@
 
       document.getElementById("mJoinYM").value = target.joinYearMonth || "";
       document.getElementById("mPassword").value = "";
-      document.getElementById("mPasswordLabel").innerText = "重設密碼（不修改請留空）";
+
+      const pwdWrap = document.getElementById("mPasswordFieldWrap");
+      if (operatorIsAdmin) {
+        pwdWrap.classList.remove("hidden");
+        document.getElementById("mPasswordLabel").innerText = "管理員重設密碼（不修改請留空）";
+      } else {
+        pwdWrap.classList.add("hidden");
+      }
+
       document.getElementById("btnSaveUser").innerText = "儲存修改";
       document.getElementById("btnCancelEdit").classList.remove("hidden");
       document.getElementById("adminManageBody").scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -684,6 +1040,7 @@
       document.getElementById("mRole").value = "隊員";
       document.getElementById("mJoinYM").value = "";
       document.getElementById("mPassword").value = "";
+      document.getElementById("mPasswordFieldWrap").classList.remove("hidden");
       document.getElementById("mPasswordLabel").innerText = "初始密碼（至少 4 碼）";
       document.getElementById("btnSaveUser").innerText = "確認新增人員";
       document.getElementById("btnCancelEdit").classList.add("hidden");
@@ -691,11 +1048,12 @@
 
     async function submitUserForm() {
       if (!sessionToken) return;
+      const operatorIsAdmin = currentUser && isAdmin(currentUser.role);
       const targetAccount = document.getElementById("mAccount").value.trim();
       const targetName = document.getElementById("mName").value.trim();
       const targetRole = document.getElementById("mRole").value;
       const targetJoinYearMonth = document.getElementById("mJoinYM").value.trim();
-      const targetPassword = document.getElementById("mPassword").value.trim();
+      const targetPassword = (editingAccount && !operatorIsAdmin) ? "" : document.getElementById("mPassword").value.trim();
 
       if (!targetAccount || !targetName) {
         alert("請填寫帳號與姓名！");
@@ -730,6 +1088,11 @@
       }
 
       if (res.status === "success") {
+        if (res.forceLogout) {
+          alert(res.message);
+          logout(true);
+          return;
+        }
         resetUserForm();
         renderDashboard(res);
         updateSyncTimestamp();
@@ -802,17 +1165,131 @@
       wrap.innerHTML = html;
     }
 
+    // === 報表匯出功能（CSV 下載 ＋ 正式列印 / 另存 PDF 核章表） ===
+    function exportStatsCsv() {
+      if (!currentDashboardRows || currentDashboardRows.length === 0) {
+        alert("目前尚無統計資料可供匯出！");
+        return;
+      }
+
+      const year = document.getElementById("currentYearLabel").innerText || new Date().getFullYear();
+      const headers = [
+        "年度", "職別", "姓名", "入隊年月",
+        "1月", "2月", "3月", "4月", "5月", "6月",
+        "7月", "8月", "9月", "10月", "11月", "12月",
+        "年度總時數", "月平均時數", "裝備補助資格檢核"
+      ];
+
+      const csvLines = [headers.join(",")];
+      currentDashboardRows.forEach(row => {
+        const cols = [
+          year,
+          `"${String(row.role).replace(/"/g, '""')}"`,
+          `"${String(row.name).replace(/"/g, '""')}"`,
+          `"${String(row.joinYearMonth).replace(/"/g, '""')}"`,
+          ...row.months.map(m => Number(m).toFixed(2)),
+          Number(row.totalHours).toFixed(2),
+          Number(row.avgHours).toFixed(2),
+          `"${String(row.gearStatus).replace(/"/g, '""')}"`
+        ];
+        csvLines.push(cols.join(","));
+      });
+
+      const bom = "\uFEFF";
+      const blob = new Blob([bom + csvLines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${year}年度_義消協勤時數統計清冊.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function printOfficialReport() {
+      if (!currentDashboardRows || currentDashboardRows.length === 0) {
+        alert("目前尚無統計資料可供列印！");
+        return;
+      }
+
+      const year = document.getElementById("currentYearLabel").innerText || new Date().getFullYear();
+      const nowStr = formatSystemDateTime(new Date());
+      const rowsHtml = currentDashboardRows.map((row, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${escapeHtml(row.role)}</td>
+          <td><b>${escapeHtml(row.name)}</b></td>
+          <td>${escapeHtml(row.joinYearMonth)}</td>
+          ${row.months.map(m => `<td>${Number(m).toFixed(2)}</td>`).join("")}
+          <td><b>${Number(row.totalHours).toFixed(2)}</b></td>
+          <td><b>${Number(row.avgHours).toFixed(2)}</b></td>
+          <td style="text-align:left;">${escapeHtml(row.gearStatus)}</td>
+        </tr>
+      `).join("");
+
+      const printWin = window.open("", "_blank");
+      if (!printWin) {
+        alert("請允許瀏覽器開啟彈出視窗以產生列印報表！");
+        return;
+      }
+
+      printWin.document.write(`<!DOCTYPE html>
+        <html lang="zh-TW">
+        <head>
+          <meta charset="UTF-8">
+          <title>${year}年度救護義消協勤時數統計清冊</title>
+          <style>
+            @page { size: A4 landscape; margin: 12mm; }
+            body { font-family: "Microsoft JhengHei", sans-serif; color: #111; margin: 0; }
+            h2 { text-align: center; margin: 0 0 6px; font-size: 20px; }
+            .meta { display: flex; justify-content: space-between; font-size: 12px; color: #444; margin-bottom: 10px; }
+            table { width: 100%; border-collapse: collapse; font-size: 11px; }
+            th, td { border: 1px solid #333; padding: 5px 4px; text-align: center; }
+            th { background: #e0e0e0; font-weight: bold; }
+            .sign-box { display: flex; justify-content: space-between; margin-top: 28px; font-size: 14px; padding: 0 24px; }
+          </style>
+        </head>
+        <body>
+          <h2>XX分隊救護義消 ${escapeHtml(year)} 年度協勤時數與裝備補助資格檢核清冊</h2>
+          <div class="meta">
+            <span>製表人：${escapeHtml(currentUser ? currentUser.name : "")}（${escapeHtml(currentUser ? currentUser.role : "")}）</span>
+            <span>列印時間：${escapeHtml(nowStr)}</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>序號</th><th>職別</th><th>姓名</th><th>入隊年月</th>
+                ${Array.from({length: 12}, (_, i) => `<th>${i + 1}月</th>`).join("")}
+                <th>總時數</th><th>月平均</th><th>裝備補助資格檢核</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+          <div class="sign-box">
+            <span>製表人簽章：________________</span>
+            <span>小隊長／幹部核章：________________</span>
+            <span>分隊長批示：________________</span>
+          </div>
+          <script>window.onload = function() { window.print(); };<\/script>
+        </body>
+        </html>`);
+      printWin.document.close();
+    }
+
     function renderDashboard(res) {
       if (res.user) {
         currentUser = res.user;
       }
       currentDashboardRows = res.data || [];
       currentManageUsers = res.manageUsers || [];
+      currentRecentLogs = res.recentLogs || [];
       const canViewAll = res.isLeader || isLeader(currentUser.role);
+      const operatorIsAdmin = res.isAdmin || isAdmin(currentUser.role);
       const activeYear = res.systemYear || new Date().getFullYear();
       document.getElementById("currentYearLabel").innerText = activeYear;
       document.getElementById("welcomeTitle").innerText = `${currentUser.name}（${currentUser.role}）`;
-      document.getElementById("userMeta").innerText = `帳號：${currentUser.account} ｜ 入隊年月：${currentUser.joinYearMonth || "未設定"}${canViewAll ? " ｜ 權限：幹部全隊檢視與人員管理" : ""}`;
+      document.getElementById("userMeta").innerText = `帳號：${currentUser.account} ｜ 入隊年月：${currentUser.joinYearMonth || "未設定"}${operatorIsAdmin ? " ｜ 權限：管理員（全隊檢視、人員管理、全體密碼重設與打卡補登）" : (canViewAll ? " ｜ 權限：幹部全隊檢視、人員管理與打卡補登" : "")}`;
       document.getElementById("statsSectionTitle").innerText = canViewAll ? "全隊協勤時數與補助資格檢核" : "個人協勤時數與補助資格檢核";
 
       if (res.activeSession && res.activeSession.checkInTime) {
@@ -826,10 +1303,18 @@
       updatePunchButtons();
 
       const leaderPanel = document.getElementById("leaderActivePanel");
+      const logPanel = document.getElementById("logManagePanel");
       const adminPanel = document.getElementById("adminManagePanel");
       if (canViewAll) {
         leaderPanel.classList.remove("hidden");
+        logPanel.classList.remove("hidden");
         adminPanel.classList.remove("hidden");
+        document.getElementById("adminPanelTitle").innerText = operatorIsAdmin
+          ? "管理員人員名單管理（新增 / 修改 / 重設密碼 / 刪除）"
+          : "幹部人員名單管理（新增 / 修改基本資料 / 刪除）";
+
+        populateLogUserDropdown();
+        renderRecentLogsTable();
         renderManageUsersTable();
 
         const activeList = res.allActiveSessions || [];
@@ -838,15 +1323,17 @@
           document.getElementById("leaderActiveList").innerHTML = `<div style="color:#555; font-size:14px;">目前無人員在線協勤中</div>`;
         } else {
           document.getElementById("leaderActiveList").innerHTML = activeList.map(item => `
-            <div class="active-member-card">
+            <div class="active-member-card ${item.isOvertimeAlert ? 'overtime' : ''}">
               <div><b>${escapeHtml(item.name)}</b>（${escapeHtml(item.role)}）</div>
               <div style="color:#666; font-size:12px; margin-top:2px;">簽到：${escapeHtml(item.checkInDisplay)}</div>
               <div class="member-live-time" data-checkin="${escapeHtml(item.checkInTime)}" data-mode="card">計算中...</div>
+              ${item.isOvertimeAlert ? `<div class="overtime-tag">超過 12H 未簽退（疑漏打卡，請點下方補簽退）</div>` : ""}
             </div>
           `).join("");
         }
       } else {
         leaderPanel.classList.add("hidden");
+        logPanel.classList.add("hidden");
         adminPanel.classList.add("hidden");
       }
 
