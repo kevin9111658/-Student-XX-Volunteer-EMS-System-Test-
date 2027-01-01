@@ -7,32 +7,255 @@
   <meta name="robots" content="noindex, nofollow">
   <title>XX分隊救護義消簽到退與協勤系統</title>
   <style>
+    :root {
+      --bg-deep: #060b14;
+      --bg-panel: rgba(13, 22, 38, 0.86);
+      --bg-panel-solid: #0f1a2e;
+      --border-hud: rgba(56, 189, 248, 0.28);
+      --border-fire: rgba(239, 68, 68, 0.45);
+      --fire-red: #ef4444;
+      --fire-red-dark: #b91c1c;
+      --ems-cyan: #38bdf8;
+      --ems-blue: #0284c7;
+      --ok-emerald: #10b981;
+      --warn-amber: #f59e0b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
     * { box-sizing: border-box; }
-    body { font-family: "Microsoft JhengHei", sans-serif; background: #f0f2f5; margin: 0; padding: 16px; color: #222; }
-    .card { max-width: 1080px; margin: 0 auto 16px; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-    h2 { margin-top: 0; color: #b71c1c; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    h3 { margin-top: 0; color: #333; font-size: 18px; }
-    input[type="text"], input[type="password"], input[type="datetime-local"], select { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; background: #fff; }
-    button { padding: 12px 16px; border-radius: 8px; border: none; color: #fff; font-weight: bold; cursor: pointer; font-size: 16px; transition: opacity 0.2s; }
-    button:hover { opacity: 0.9; }
-    button:disabled { background: #9e9e9e !important; cursor: not-allowed; opacity: 0.65; }
+
+    body {
+      font-family: "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      margin: 0;
+      padding: 16px;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* === 消防與救護科技感動態背景層 === */
+    .cyber-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(239, 68, 68, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 85% 22%, rgba(14, 165, 233, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(220, 38, 38, 0.14) 0%, transparent 50%),
+        linear-gradient(180deg, #050911 0%, #0a1324 50%, #060b14 100%);
+      animation: emergencyAmbient 6s ease-in-out infinite alternate;
+    }
+
+    /* 戰術指揮網格線 */
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 95%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 95%);
+    }
+
+    /* 背景救護心電圖（ECG）與雷達科技裝飾 SVG */
+    .ecg-bg-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 6%;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.32;
+    }
+    .ecg-line {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: ecgSweep 5.5s linear infinite;
+    }
+
+    @keyframes emergencyAmbient {
+      0% { filter: brightness(0.95); }
+      100% { filter: brightness(1.15); }
+    }
+
+    @keyframes ecgSweep {
+      0% { stroke-dashoffset: 1200; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    /* 紅藍警示燈條 */
+    .siren-bar {
+      display: flex;
+      height: 4px;
+      width: 100%;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: #0f172a;
+    }
+    .siren-red {
+      flex: 1;
+      background: #ef4444;
+      box-shadow: 0 0 12px #ef4444;
+      animation: sirenFlashRed 1.4s infinite alternate;
+    }
+    .siren-blue {
+      flex: 1;
+      background: #38bdf8;
+      box-shadow: 0 0 12px #38bdf8;
+      animation: sirenFlashBlue 1.4s infinite alternate;
+    }
+    @keyframes sirenFlashRed {
+      0% { opacity: 1; }
+      100% { opacity: 0.25; }
+    }
+    @keyframes sirenFlashBlue {
+      0% { opacity: 0.25; }
+      100% { opacity: 1; }
+    }
+
+    /* 毛玻璃科技感主卡片 */
+    .card {
+      max-width: 1080px;
+      margin: 0 auto 16px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 24px;
+      border-radius: 14px;
+      border: 1px solid var(--border-hud);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      position: relative;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .emblem-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.25), rgba(14, 165, 233, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
+    }
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: var(--ems-cyan);
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 21px;
+      text-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+    }
+    h3 { margin-top: 0; color: #e2e8f0; font-size: 18px; }
+
+    input[type="text"], input[type="password"], input[type="datetime-local"], select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 16px;
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--ems-cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+    input:disabled, select:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      cursor: pointer;
+    }
+
+    button {
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+    }
+    button:hover:not(:disabled) {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+    button:disabled {
+      background: #334155 !important;
+      color: #94a3b8 !important;
+      border-color: transparent !important;
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
     .top-btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-login { background: #b71c1c; width: 100%; margin-top: 8px; }
-    .btn-pwd { background: #455a64; font-size: 14px; padding: 8px 14px; }
-    .btn-logout { background: #616161; font-size: 14px; padding: 8px 14px; }
-    .btn-refresh { background: #1565c0; font-size: 13px; padding: 6px 12px; }
-    .punch-group { display: flex; gap: 12px; margin: 16px 0; }
-    .btn-in { background: #2e7d32; flex: 1; font-size: 18px; padding: 16px; }
-    .btn-out { background: #d84315; flex: 1; font-size: 18px; padding: 16px; }
+    .btn-login {
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      width: 100%;
+      margin-top: 10px;
+      font-size: 17px;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 18px rgba(220, 38, 38, 0.45);
+    }
+    .btn-pwd { background: rgba(30, 41, 59, 0.95); border-color: rgba(56, 189, 248, 0.35); font-size: 14px; padding: 8px 14px; color: #e0f2fe; }
+    .btn-logout { background: rgba(51, 65, 85, 0.95); font-size: 14px; padding: 8px 14px; }
+    .btn-refresh { background: linear-gradient(135deg, #0284c7, #0369a1); font-size: 13px; padding: 6px 12px; }
+    .punch-group { display: flex; gap: 14px; margin: 18px 0; }
+    .btn-in {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      flex: 1;
+      font-size: 18px;
+      padding: 16px;
+      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35);
+    }
+    .btn-out {
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+      flex: 1;
+      font-size: 18px;
+      padding: 16px;
+      box-shadow: 0 4px 18px rgba(234, 88, 12, 0.35);
+    }
 
     /* 保持登入核取方塊 */
     .remember-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin: 6px 0 4px;
+      margin: 8px 0 4px;
       font-size: 14px;
-      color: #444;
+      color: #cbd5e1;
       cursor: pointer;
       user-select: none;
     }
@@ -40,7 +263,7 @@
       width: 18px;
       height: 18px;
       margin: 0;
-      accent-color: #b71c1c;
+      accent-color: #ef4444;
       cursor: pointer;
     }
 
@@ -50,13 +273,15 @@
       border-radius: 10px;
       overflow: hidden;
       margin-bottom: 16px;
-      background: #f5f5f3;
-      border: 1px solid #cfd8dc;
+      background: #0b1220;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 20px rgba(14, 165, 233, 0.15);
       text-align: center;
+      position: relative;
     }
     .station-img-wrap img {
       width: 100%;
-      max-height: 480px;
+      max-height: 460px;
       object-fit: contain;
       display: block;
       margin: 0 auto;
@@ -64,8 +289,10 @@
 
     /* 系統即時日期與時間顯示列 */
     .sys-clock-bar {
-      background: #263238;
-      color: #ffffff;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.9) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-left: 4px solid var(--ems-cyan);
+      color: #e0f2fe;
       padding: 10px 14px;
       border-radius: 8px;
       margin-bottom: 14px;
@@ -78,6 +305,10 @@
       gap: 6px;
       font-variant-numeric: tabular-nums;
     }
+    .sysClockDisplay {
+      color: #38bdf8;
+      text-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
+    }
 
     /* 自動同步狀態列 */
     .sync-bar {
@@ -86,22 +317,22 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      background: #f8f9fa;
-      border: 1px solid #e0e0e0;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 8px;
       padding: 8px 14px;
       margin-top: 10px;
       font-size: 13px;
-      color: #555;
+      color: #cbd5e1;
     }
     .sync-indicator { display: inline-flex; align-items: center; gap: 6px; }
-    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #2e7d32; display: inline-block; }
-    .sync-dot.syncing { background: #ef6c00; animation: pulse 1s infinite; }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; display: inline-block; }
+    .sync-dot.syncing { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; animation: pulse 1s infinite; }
 
     /* 個人修改密碼區塊 */
     .self-pwd-box {
-      background: #f5f7fa;
-      border: 1px solid #cfd8dc;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 10px;
       padding: 16px;
       margin: 14px 0;
@@ -115,72 +346,78 @@
 
     /* 個人協勤中即時狀態卡片 */
     .active-duty-box {
-      background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
-      border: 2px solid #2e7d32;
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.75) 0%, rgba(4, 120, 87, 0.45) 100%);
+      border: 1px solid #34d399;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.22);
       border-radius: 10px;
       padding: 16px 20px;
       margin: 16px 0;
-      color: #1b5e20;
+      color: #ecfdf5;
     }
-    .duty-header { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: bold; margin-bottom: 8px; }
-    .pulse-dot { width: 12px; height: 12px; background-color: #2e7d32; border-radius: 50%; display: inline-block; animation: pulse 1.5s infinite; }
+    .duty-header { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: bold; margin-bottom: 8px; color: #6ee7b7; }
+    .pulse-dot { width: 12px; height: 12px; background-color: #10b981; border-radius: 50%; display: inline-block; animation: pulse 1.5s infinite; }
     @keyframes pulse {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.7); }
-      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(46, 125, 50, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); }
+      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
-    .live-timer { font-size: 26px; font-weight: bold; color: #0d3b12; margin: 6px 0; font-variant-numeric: tabular-nums; }
-    .live-hours-sub { font-size: 15px; color: #2e7d32; font-weight: bold; }
+    .live-timer { font-size: 26px; font-weight: bold; color: #ffffff; margin: 6px 0; font-variant-numeric: tabular-nums; text-shadow: 0 0 10px rgba(52, 211, 153, 0.4); }
+    .live-hours-sub { font-size: 15px; color: #a7f3d0; font-weight: bold; }
 
     /* 幹部專屬：全隊目前協勤中人員總覽 */
     .leader-panel {
-      background: #f1f8e9;
-      border: 1px solid #81c784;
+      background: rgba(6, 78, 59, 0.32);
+      border: 1px solid rgba(52, 211, 153, 0.35);
       border-radius: 10px;
       padding: 16px;
       margin: 16px 0;
     }
-    .leader-panel-title { font-weight: bold; color: #1b5e20; font-size: 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .leader-panel-title { font-weight: bold; color: #6ee7b7; font-size: 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
     .active-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
-    .active-member-card { background: #fff; border-left: 4px solid #2e7d32; border-radius: 6px; padding: 10px 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); font-size: 14px; }
-    .active-member-card.overtime { border-left: 4px solid #e65100; background: #fff8e1; }
-    .overtime-tag { display: inline-block; background: #e65100; color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 4px; margin-top: 4px; font-weight: bold; }
-    .member-live-time { font-weight: bold; color: #2e7d32; font-size: 15px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .active-member-card { background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(52, 211, 153, 0.28); border-left: 4px solid #10b981; border-radius: 8px; padding: 10px 12px; font-size: 14px; color: #f1f5f9; }
+    .active-member-card.overtime { border-left: 4px solid #ef4444; border-color: rgba(239, 68, 68, 0.45); background: rgba(69, 10, 10, 0.55); }
+    .overtime-tag { display: inline-block; background: #dc2626; color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 4px; margin-top: 4px; font-weight: bold; }
+    .member-live-time { font-weight: bold; color: #34d399; font-size: 15px; margin-top: 4px; font-variant-numeric: tabular-nums; }
 
-    /* 幹部專屬：人員名單線上管理面板 */
+    /* 幹部專屬：人員名單與打卡補登管理面板 */
     .admin-manage-panel {
-      background: #eef4fb;
-      border: 1px solid #90caf9;
+      background: rgba(12, 74, 110, 0.32);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 10px;
       padding: 16px;
       margin: 16px 0;
     }
     .log-manage-panel {
-      background: #fff8e1;
-      border: 1px solid #ffcc80;
+      background: rgba(120, 53, 15, 0.3);
+      border: 1px solid rgba(251, 191, 36, 0.35);
       border-radius: 10px;
       padding: 16px;
       margin: 16px 0;
     }
     .admin-header-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    .admin-title { font-weight: bold; color: #0d47a1; font-size: 16px; }
-    .log-title { font-weight: bold; color: #e65100; font-size: 16px; }
-    .btn-toggle-admin { background: #1565c0; font-size: 14px; padding: 8px 14px; }
-    .btn-toggle-log { background: #ef6c00; font-size: 14px; padding: 8px 14px; }
-    .admin-form-box { background: #fff; border: 1px solid #bbdefb; border-radius: 8px; padding: 16px; margin-top: 12px; }
-    .log-form-box { background: #fff; border: 1px solid #ffe0b2; border-radius: 8px; padding: 16px; margin-top: 12px; }
+    .admin-title { font-weight: bold; color: #7dd3fc; font-size: 16px; }
+    .log-title { font-weight: bold; color: #fcd34d; font-size: 16px; }
+    .btn-toggle-admin { background: linear-gradient(135deg, #0284c7, #0369a1); font-size: 14px; padding: 8px 14px; }
+    .btn-toggle-log { background: linear-gradient(135deg, #d97706, #b45309); font-size: 14px; padding: 8px 14px; }
+    .admin-form-box, .log-form-box {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 12px;
+    }
     .admin-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; align-items: end; }
-    .form-field label { display: block; font-size: 13px; font-weight: bold; color: #37474f; margin-bottom: 2px; }
+    .form-field label { display: block; font-size: 13px; font-weight: bold; color: #cbd5e1; margin-bottom: 2px; }
     .form-field input, .form-field select { margin: 4px 0; padding: 10px; font-size: 15px; }
     .admin-form-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
-    .btn-save-user { background: #2e7d32; padding: 10px 18px; font-size: 15px; }
-    .btn-cancel-edit { background: #757575; padding: 10px 16px; font-size: 15px; }
-    .btn-sm-edit { background: #0277bd; padding: 5px 10px; font-size: 13px; margin-right: 4px; }
-    .btn-sm-del { background: #c62828; padding: 5px 10px; font-size: 13px; }
-    .admin-table th { background: #1565c0; }
-    .log-table th { background: #e65100; }
+    .btn-save-user { background: linear-gradient(135deg, #059669, #047857); padding: 10px 18px; font-size: 15px; }
+    .btn-cancel-edit { background: #475569; padding: 10px 16px; font-size: 15px; }
+    .btn-sm-edit { background: #0284c7; padding: 5px 10px; font-size: 13px; margin-right: 4px; }
+    .btn-sm-del { background: #dc2626; padding: 5px 10px; font-size: 13px; }
+    .admin-table th { background: #0369a1; }
+    .log-table th { background: #b45309; }
 
-    /* 統計區塊標題列與報表匯出按鈕 */
+    /* 統計區塊標題列、年度選擇器與報表匯出按鈕 */
     .stats-header-bar {
       display: flex;
       align-items: center;
@@ -189,74 +426,139 @@
       gap: 10px;
       margin-bottom: 10px;
     }
-    .export-btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-export-csv { background: #00695c; font-size: 13px; padding: 8px 12px; }
-    .btn-export-print { background: #37474f; font-size: 13px; padding: 8px 12px; }
+    .stats-title-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .year-select {
+      width: auto !important;
+      margin: 0 !important;
+      padding: 6px 12px !important;
+      font-size: 15px !important;
+      font-weight: bold;
+      color: #38bdf8 !important;
+      background: rgba(15, 23, 42, 0.95) !important;
+      border: 1px solid rgba(56, 189, 248, 0.55) !important;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .export-btn-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn-export-csv { background: linear-gradient(135deg, #0d9488, #0f766e); font-size: 13px; padding: 8px 12px; }
+    .btn-export-print { background: linear-gradient(135deg, #334155, #1e293b); border-color: rgba(56, 189, 248, 0.35); font-size: 13px; padding: 8px 12px; }
 
     .alert { padding: 14px; border-radius: 8px; margin: 10px 0; font-size: 14px; line-height: 1.6; }
-    .alert-warn { background: #fff3e0; border-left: 5px solid #ef6c00; color: #e65100; }
-    .alert-ok { background: #e8f5e9; border-left: 5px solid #2e7d32; color: #1b5e20; }
-    .table-wrap { overflow-x: auto; margin-top: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { border: 1px solid #ddd; padding: 10px 8px; text-align: center; white-space: nowrap; }
-    th { background: #b71c1c; color: #fff; }
-    tr:nth-child(even) { background: #fafafa; }
-    .badge-ok { background: #e8f5e9; color: #2e7d32; padding: 4px 8px; border-radius: 4px; font-weight: bold; }
-    .badge-warn { background: #ffebee; color: #c62828; padding: 4px 8px; border-radius: 4px; font-weight: bold; }
-    .badge-duty { background: #2e7d32; color: #fff; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-variant-numeric: tabular-nums; }
-    .badge-off { background: #eeeeee; color: #616161; padding: 4px 8px; border-radius: 4px; }
-    .security-note { text-align: center; color: #757575; font-size: 12px; margin-top: 12px; }
+    .alert-warn { background: rgba(124, 45, 18, 0.45); border: 1px solid rgba(251, 146, 60, 0.35); border-left: 5px solid #f97316; color: #ffedd5; }
+    .alert-ok { background: rgba(6, 78, 59, 0.45); border: 1px solid rgba(52, 211, 153, 0.35); border-left: 5px solid #10b981; color: #d1fae5; }
+
+    .table-wrap { overflow-x: auto; margin-top: 12px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.22); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; background: rgba(15, 23, 42, 0.85); color: #f1f5f9; }
+    th, td { border: 1px solid rgba(148, 163, 184, 0.2); padding: 10px 8px; text-align: center; white-space: nowrap; }
+    th { background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 100%); color: #fff; font-weight: bold; }
+    tr:nth-child(even) { background: rgba(30, 41, 59, 0.55); }
+    tr:hover { background: rgba(56, 189, 248, 0.08); }
+
+    .badge-ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); padding: 4px 8px; border-radius: 4px; font-weight: bold; }
+    .badge-warn { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); padding: 4px 8px; border-radius: 4px; font-weight: bold; }
+    .badge-duty { background: #059669; color: #fff; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-variant-numeric: tabular-nums; box-shadow: 0 0 8px rgba(16, 185, 129, 0.45); }
+    .badge-off { background: rgba(71, 85, 105, 0.6); color: #cbd5e1; padding: 4px 8px; border-radius: 4px; }
+
+    .security-note { text-align: center; color: var(--text-muted); font-size: 12px; margin-top: 12px; }
     .hidden { display: none; }
-    #loadingBar { text-align: center; color: #b71c1c; font-weight: bold; font-size: 14px; margin: 8px 0; }
+    #loadingBar { text-align: center; color: #38bdf8; font-weight: bold; font-size: 14px; margin: 8px 0; text-shadow: 0 0 8px rgba(56, 189, 248, 0.5); }
   </style>
 </head>
 <body>
 
-  <!-- 登入畫面（支援手機密碼管理器自動記憶與帶入帳密） -->
+  <!-- 消防與救護科技感動態背景 -->
+  <div class="cyber-bg"></div>
+  <div class="cyber-grid"></div>
+  <div class="ecg-bg-wrap" aria-hidden="true">
+    <svg viewBox="0 0 1200 140" width="100%" height="140" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ecgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ef4444" stop-opacity="0.2" />
+          <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#ef4444" stop-opacity="0.2" />
+        </linearGradient>
+      </defs>
+      <path class="ecg-line" fill="none" stroke="url(#ecgGrad)" stroke-width="2.5"
+        d="M0,80 L180,80 L195,65 L210,80 L230,80 L240,95 L255,15 L270,125 L285,55 L300,80 L480,80 L495,65 L510,80 L530,80 L540,95 L555,15 L570,125 L585,55 L600,80 L780,80 L795,65 L810,80 L830,80 L840,95 L855,15 L870,125 L885,55 L900,80 L1200,80" />
+    </svg>
+  </div>
+
+  <!-- 登入畫面 -->
   <div id="loginBox" class="card" style="max-width: 680px; margin-top: 20px;">
-    <h2>XX分隊救護義消簽到退與協勤系統</h2>
+    <div class="siren-bar"><div class="siren-red"></div><div class="siren-blue"></div></div>
+    <h2>
+      <div class="brand-header">
+        <div class="emblem-badge" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" stroke="#ef4444" stroke-width="1.8" fill="rgba(239,68,68,0.15)"/>
+            <path d="M12 7V17M7.7 9.5L16.3 14.5M16.3 9.5L7.7 14.5" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-sub">FIRE &amp; EMS DISPATCH TERMINAL // 119</div>
+          <div>XX分隊救護義消簽到退與協勤系統</div>
+        </div>
+      </div>
+    </h2>
 
     <div class="station-img-wrap">
       <img src="./fire-station.png" alt="高雄市政府消防局中華分隊廳舍">
     </div>
 
     <div class="sys-clock-bar">
-      <span>系統日期時間</span>
+      <span>119 勤務指揮系統標準時間</span>
       <span class="sysClockDisplay">--</span>
     </div>
 
     <form id="loginForm" onsubmit="event.preventDefault(); login();">
-      <input type="text" id="account" name="username" placeholder="請輸入帳號" autocomplete="username" maxlength="32" required>
-      <input type="password" id="password" name="password" placeholder="請輸入密碼" autocomplete="current-password" maxlength="64" required>
+      <input type="text" id="account" name="username" placeholder="請輸入隊員帳號" autocomplete="username" maxlength="32" required>
+      <input type="password" id="password" name="password" placeholder="請輸入登入密碼" autocomplete="current-password" maxlength="64" required>
       <label class="remember-row">
         <input type="checkbox" id="rememberMe" checked>
         <span>保持登入狀態（7 天內開啟免重複輸入，公用手機請取消勾選）</span>
       </label>
-      <button type="submit" id="loginBtn" class="btn-login">登入系統</button>
+      <button type="submit" id="loginBtn" class="btn-login">登入勤務系統</button>
     </form>
 
-    <div id="loginLoading" class="hidden" style="text-align:center; color:#666; font-size:14px; margin-top:10px;">安全驗證與載入中...</div>
-    <div class="security-note">支援手機自動儲存帳號密碼｜已啟用憑證簽章驗證與防暴力破解保護</div>
+    <div id="loginLoading" class="hidden" style="text-align:center; color:#38bdf8; font-size:14px; margin-top:10px;">安全憑證驗證與連線載入中...</div>
+    <div class="security-note">支援手機自動儲存帳號密碼｜已啟用 HMAC 憑證簽章驗證與防暴力破解保護</div>
   </div>
 
   <!-- 主操作與統計畫面 -->
   <div id="mainBox" class="card hidden">
+    <div class="siren-bar"><div class="siren-red"></div><div class="siren-blue"></div></div>
     <h2>
-      <span id="welcomeTitle">歡迎</span>
+      <div class="brand-header">
+        <div class="emblem-badge" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" stroke="#ef4444" stroke-width="1.8" fill="rgba(239,68,68,0.15)"/>
+            <path d="M12 7V17M7.7 9.5L16.3 14.5M16.3 9.5L7.7 14.5" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-sub">ACTIVE DUTY TELEMETRY // 救護義消協勤終端</div>
+          <span id="welcomeTitle">歡迎</span>
+        </div>
+      </div>
       <div class="top-btn-group">
         <button class="btn-pwd" onclick="toggleSelfPwdBox()">修改個人密碼</button>
         <button class="btn-logout" onclick="logout()">登出 / 切換人員</button>
       </div>
     </h2>
     <div class="sys-clock-bar">
-      <span>目前系統日期及時間</span>
+      <span>119 勤務指揮系統標準時間</span>
       <span class="sysClockDisplay">--</span>
     </div>
-    <div style="color: #555; font-size: 14px;" id="userMeta"></div>
+    <div style="color: #cbd5e1; font-size: 14px;" id="userMeta"></div>
 
-    <!-- 個人修改密碼折疊區（修改成功後將自動強制登出） -->
+    <!-- 個人修改密碼折疊區 -->
     <div id="selfPwdBox" class="self-pwd-box hidden">
-      <div style="font-weight: bold; color: #37474f;">修改個人登入密碼（變更完成後將自動登出，請以新密碼重新登入）</div>
+      <div style="font-weight: bold; color: #7dd3fc;">修改個人登入密碼（變更完成後將自動登出，請以新密碼重新登入）</div>
       <div class="self-pwd-grid">
         <div class="form-field">
           <label for="oldPwdInput">目前舊密碼</label>
@@ -290,7 +592,7 @@
     <div id="activeDutyBox" class="active-duty-box hidden">
       <div class="duty-header">
         <span class="pulse-dot"></span>
-        <span>狀態：您目前正在協勤中</span>
+        <span>勤務狀態：您目前正在救護協勤中</span>
       </div>
       <div style="font-size: 14px;">簽到時間：<span id="checkInTimeText">--</span></div>
       <div class="live-timer">已協勤：<span id="liveDurationText">00 小時 00 分 00 秒</span></div>
@@ -302,9 +604,9 @@
       <button id="btnOut" class="btn-out" onclick="punch('checkout')">協勤簽退</button>
     </div>
 
-    <div id="loadingBar" class="hidden">安全連線處理中...</div>
+    <div id="loadingBar" class="hidden">加密連線處理中...</div>
 
-    <!-- 幹部專屬：全隊目前協勤中人員總覽（含超時 12H 未簽退提醒） -->
+    <!-- 幹部專屬：全隊目前協勤中人員總覽 -->
     <div id="leaderActivePanel" class="leader-panel hidden">
       <div class="leader-panel-title">
         <span class="pulse-dot"></span>
@@ -322,7 +624,7 @@
 
       <div id="logManageBody" class="hidden">
         <div class="log-form-box">
-          <div style="font-weight: bold; color: #e65100; margin-bottom: 8px;" id="logFormTitle">補登協勤打卡紀錄</div>
+          <div style="font-weight: bold; color: #fcd34d; margin-bottom: 8px;" id="logFormTitle">補登協勤打卡紀錄</div>
           <div class="admin-form-grid">
             <div class="form-field">
               <label for="lAccount">選擇協勤人員</label>
@@ -356,7 +658,7 @@
 
       <div id="adminManageBody" class="hidden">
         <div class="admin-form-box">
-          <div style="font-weight: bold; color: #1565c0; margin-bottom: 8px;" id="adminFormTitle">新增人員資料</div>
+          <div style="font-weight: bold; color: #7dd3fc; margin-bottom: 8px;" id="adminFormTitle">新增人員資料</div>
           <div class="admin-form-grid">
             <div class="form-field">
               <label for="mAccount">登入帳號（英數字）</label>
@@ -396,9 +698,12 @@
       </div>
     </div>
 
-    <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+    <hr style="margin: 20px 0; border: 0; border-top: 1px solid rgba(148, 163, 184, 0.25);">
     <div class="stats-header-bar">
-      <h3 style="margin: 0;"><span id="statsSectionTitle">協勤時數與補助資格檢核</span>（<span id="currentYearLabel"></span> 年度）</h3>
+      <div class="stats-title-group">
+        <h3 style="margin: 0;"><span id="statsSectionTitle">協勤時數與補助資格檢核</span></h3>
+        <select id="yearSelector" class="year-select" aria-label="選擇查詢與下載年度" onchange="onYearChange()"></select>
+      </div>
       <div class="export-btn-group">
         <button class="btn-export-csv" onclick="exportStatsCsv()">匯出 CSV 報表</button>
         <button class="btn-export-print" onclick="printOfficialReport()">列印 / 另存 PDF 核章報表</button>
@@ -424,6 +729,8 @@
     let currentDashboardRows = [];
     let currentManageUsers = [];
     let currentRecentLogs = [];
+    let selectedReportYear = new Date().getFullYear();
+    let availableReportYears = [selectedReportYear];
     let editingAccount = null;
     let editingLogId = null;
     let isBusy = false;
@@ -486,6 +793,8 @@
       document.getElementById("loadingBar").classList.toggle("hidden", !isLoading);
       document.getElementById("loginLoading").classList.toggle("hidden", !isLoading);
       document.getElementById("loginBtn").disabled = isLoading;
+      const yearSel = document.getElementById("yearSelector");
+      if (yearSel) yearSel.disabled = isLoading;
       const saveBtn = document.getElementById("btnSaveUser");
       if (saveBtn) saveBtn.disabled = isLoading;
       const saveLogBtn = document.getElementById("btnSaveLog");
@@ -536,11 +845,6 @@
           el.innerText = sysText;
         });
 
-        const yearLabel = document.getElementById("currentYearLabel");
-        if (yearLabel && !yearLabel.dataset.serverLocked) {
-          yearLabel.innerText = now.getFullYear();
-        }
-
         if (activeCheckInDate) {
           const t = formatElapsed(activeCheckInDate, now);
           document.getElementById("liveDurationText").innerText = t.fullText;
@@ -566,6 +870,7 @@
 
     window.addEventListener("DOMContentLoaded", async () => {
       startGlobalLiveClock();
+      syncYearDropdownOptions(availableReportYears, selectedReportYear);
       try {
         const lastAcc = localStorage.getItem(STORAGE_LAST_ACC_KEY);
         if (lastAcc) {
@@ -628,7 +933,8 @@
           method: "POST",
           body: JSON.stringify({
             action: "sync",
-            token: sessionToken
+            token: sessionToken,
+            targetYear: selectedReportYear
           })
         });
         const data = await res.json();
@@ -663,6 +969,52 @@
         return { status: "error", message: "連線失敗，請檢查網路連線或確認 Apps Script 是否已部署為「新版本」。" };
       } finally {
         setLoading(false);
+      }
+    }
+
+    // === 年度下拉選單切換 ===
+    function syncYearDropdownOptions(yearsList, activeYear) {
+      const sel = document.getElementById("yearSelector");
+      if (!sel) return;
+
+      const mergedSet = new Set([...(yearsList || []), activeYear, new Date().getFullYear()]);
+      const sortedYears = Array.from(mergedSet)
+        .map(Number)
+        .filter(y => !isNaN(y) && y >= 2000 && y <= 2100)
+        .sort((a, b) => b - a);
+
+      availableReportYears = sortedYears;
+      selectedReportYear = activeYear;
+
+      sel.innerHTML = sortedYears.map(y =>
+        `<option value="${y}" ${y === activeYear ? "selected" : ""}>${y} 年度</option>`
+      ).join("");
+    }
+
+    async function onYearChange() {
+      const sel = document.getElementById("yearSelector");
+      if (!sel || !sessionToken) return;
+      const chosenYear = Number(sel.value);
+      if (isNaN(chosenYear)) return;
+
+      selectedReportYear = chosenYear;
+      const res = await callApi({
+        action: "sync",
+        token: sessionToken,
+        targetYear: chosenYear
+      });
+
+      if (res.status === "unauthorized") {
+        alert(res.message);
+        logout(true);
+        return;
+      }
+
+      if (res.status === "success") {
+        renderDashboard(res);
+        updateSyncTimestamp(`已切換至 ${chosenYear} 年度報表`);
+      } else {
+        alert(res.message || "切換年度失敗，請稍後再試！");
       }
     }
 
@@ -805,7 +1157,8 @@
 
       const res = await callApi({
         action: type,
-        token: sessionToken
+        token: sessionToken,
+        targetYear: selectedReportYear
       });
 
       if (res.status === "unauthorized") {
@@ -854,7 +1207,6 @@
       accSel.value = target.account;
       accSel.disabled = true;
       document.getElementById("lCheckIn").value = target.checkInInput || "";
-      // 若該筆為漏簽退紀錄，預設帶入目前時間方便幹部一鍵補簽退
       document.getElementById("lCheckOut").value = target.checkOutInput || getLocalDatetimeInputNow();
       document.getElementById("lCheckOutLabel").innerText = target.isUnfinished
         ? "補填簽退日期與時間（已預填現在時間）"
@@ -898,7 +1250,8 @@
         logId: editingLogId || "",
         targetAccount,
         checkInTime,
-        checkOutTime
+        checkOutTime,
+        targetYear: selectedReportYear
       });
 
       if (res.status === "unauthorized") {
@@ -926,7 +1279,8 @@
       const res = await callApi({
         action: "admin_delete_log",
         token: sessionToken,
-        logId
+        logId,
+        targetYear: selectedReportYear
       });
 
       if (res.status === "unauthorized") {
@@ -950,7 +1304,7 @@
       if (!wrap) return;
 
       if (!currentRecentLogs || currentRecentLogs.length === 0) {
-        wrap.innerHTML = `<div style="padding: 12px; color: #666;">目前尚無打卡明細紀錄</div>`;
+        wrap.innerHTML = `<div style="padding: 12px; color: #94a3b8;">目前尚無打卡明細紀錄</div>`;
         return;
       }
 
@@ -963,7 +1317,7 @@
           ? `<span class="badge-warn">尚未簽退（可點修正補簽退）</span>`
           : escapeHtml(item.checkOutDisplay);
         const hrsCell = item.isUnfinished
-          ? `<span style="color:#d84315; font-weight:bold;">進行中</span>`
+          ? `<span style="color:#fb923c; font-weight:bold;">進行中</span>`
           : `<b>${escapeHtml(Number(item.hours).toFixed(2))}</b>`;
 
         html += `<tr>
@@ -1078,7 +1432,8 @@
         targetName,
         targetRole,
         targetJoinYearMonth,
-        targetPassword
+        targetPassword,
+        targetYear: selectedReportYear
       });
 
       if (res.status === "unauthorized") {
@@ -1111,7 +1466,8 @@
       const res = await callApi({
         action: "admin_delete_user",
         token: sessionToken,
-        targetAccount: acc
+        targetAccount: acc,
+        targetYear: selectedReportYear
       });
 
       if (res.status === "unauthorized") {
@@ -1135,7 +1491,7 @@
       if (!wrap) return;
 
       if (!currentManageUsers || currentManageUsers.length === 0) {
-        wrap.innerHTML = `<div style="padding: 12px; color: #666;">目前尚無人員資料</div>`;
+        wrap.innerHTML = `<div style="padding: 12px; color: #94a3b8;">目前尚無人員資料</div>`;
         return;
       }
 
@@ -1145,7 +1501,7 @@
 
       currentManageUsers.forEach((u, idx) => {
         const delBtn = u.isSelf
-          ? `<span style="color:#888; font-size:12px;">（目前登入中）</span>`
+          ? `<span style="color:#94a3b8; font-size:12px;">（目前登入中）</span>`
           : `<button class="btn-sm-del" onclick="deleteUserRecord('${escapeHtml(u.account)}', '${escapeHtml(u.name)}')">刪除</button>`;
 
         html += `<tr>
@@ -1165,14 +1521,14 @@
       wrap.innerHTML = html;
     }
 
-    // === 報表匯出功能（CSV 下載 ＋ 正式列印 / 另存 PDF 核章表） ===
+    // === 報表匯出功能（CSV 下載 ＋ 正式列印 / 另存 PDF 核章表，依目前選定年度匯出） ===
     function exportStatsCsv() {
       if (!currentDashboardRows || currentDashboardRows.length === 0) {
         alert("目前尚無統計資料可供匯出！");
         return;
       }
 
-      const year = document.getElementById("currentYearLabel").innerText || new Date().getFullYear();
+      const year = selectedReportYear || new Date().getFullYear();
       const headers = [
         "年度", "職別", "姓名", "入隊年月",
         "1月", "2月", "3月", "4月", "5月", "6月",
@@ -1213,7 +1569,7 @@
         return;
       }
 
-      const year = document.getElementById("currentYearLabel").innerText || new Date().getFullYear();
+      const year = selectedReportYear || new Date().getFullYear();
       const nowStr = formatSystemDateTime(new Date());
       const rowsHtml = currentDashboardRows.map((row, idx) => `
         <tr>
@@ -1286,8 +1642,9 @@
       currentRecentLogs = res.recentLogs || [];
       const canViewAll = res.isLeader || isLeader(currentUser.role);
       const operatorIsAdmin = res.isAdmin || isAdmin(currentUser.role);
-      const activeYear = res.systemYear || new Date().getFullYear();
-      document.getElementById("currentYearLabel").innerText = activeYear;
+      const activeYear = res.selectedYear || res.systemYear || selectedReportYear;
+      syncYearDropdownOptions(res.availableYears || availableReportYears, activeYear);
+
       document.getElementById("welcomeTitle").innerText = `${currentUser.name}（${currentUser.role}）`;
       document.getElementById("userMeta").innerText = `帳號：${currentUser.account} ｜ 入隊年月：${currentUser.joinYearMonth || "未設定"}${operatorIsAdmin ? " ｜ 權限：管理員（全隊檢視、人員管理、全體密碼重設與打卡補登）" : (canViewAll ? " ｜ 權限：幹部全隊檢視、人員管理與打卡補登" : "")}`;
       document.getElementById("statsSectionTitle").innerText = canViewAll ? "全隊協勤時數與補助資格檢核" : "個人協勤時數與補助資格檢核";
@@ -1320,12 +1677,12 @@
         const activeList = res.allActiveSessions || [];
         document.getElementById("leaderActiveTitle").innerText = `目前全隊協勤中人員（${activeList.length} 人）`;
         if (activeList.length === 0) {
-          document.getElementById("leaderActiveList").innerHTML = `<div style="color:#555; font-size:14px;">目前無人員在線協勤中</div>`;
+          document.getElementById("leaderActiveList").innerHTML = `<div style="color:#94a3b8; font-size:14px;">目前無人員在線協勤中</div>`;
         } else {
           document.getElementById("leaderActiveList").innerHTML = activeList.map(item => `
             <div class="active-member-card ${item.isOvertimeAlert ? 'overtime' : ''}">
               <div><b>${escapeHtml(item.name)}</b>（${escapeHtml(item.role)}）</div>
-              <div style="color:#666; font-size:12px; margin-top:2px;">簽到：${escapeHtml(item.checkInDisplay)}</div>
+              <div style="color:#94a3b8; font-size:12px; margin-top:2px;">簽到：${escapeHtml(item.checkInDisplay)}</div>
               <div class="member-live-time" data-checkin="${escapeHtml(item.checkInTime)}" data-mode="card">計算中...</div>
               ${item.isOvertimeAlert ? `<div class="overtime-tag">超過 12H 未簽退（疑漏打卡，請點下方補簽退）</div>` : ""}
             </div>
@@ -1339,6 +1696,8 @@
 
       const self = currentDashboardRows.find(d => d.isSelf) || currentDashboardRows[0];
       if (self) {
+        const isPastOrFutureYear = (res.systemYear && activeYear !== res.systemYear);
+        const monthTermLabel = isPastOrFutureYear ? `${activeYear} 年 12 月累計` : "您的本月累計";
         const makeupText = self.makeupNeeded > 0
           ? `上月不足 4 小時，本月需補滿 <b>${escapeHtml(self.makeupNeeded)}</b> 小時（本月應達 <b>${escapeHtml(self.currentRequired)}</b> 小時）。`
           : `上月已達基本 4 小時標準，本月基本最低時數為 <b>4</b> 小時。`;
@@ -1347,12 +1706,12 @@
 
         document.getElementById("ruleNotice").innerHTML = `
           <div class="alert ${self.makeupNeeded > 0 ? 'alert-warn' : 'alert-ok'}">
-            <strong>【第一條：每月基本 4 小時檢核】</strong><br>
-            您的本月累計：<b>${escapeHtml(self.thisMonthHours)}</b> 小時｜${makeupText}
+            <strong>【第一條：每月基本 4 小時檢核（${escapeHtml(activeYear)} 年度）】</strong><br>
+            ${monthTermLabel}：<b>${escapeHtml(self.thisMonthHours)}</b> 小時｜${makeupText}
           </div>
           <div class="alert ${isGearOk ? 'alert-ok' : 'alert-warn'}">
-            <strong>【第七條：年度裝備補助資格檢核】</strong>（入隊年月：${escapeHtml(self.joinYearMonth)}）<br>
-            您的本年度月平均：<b>${escapeHtml(self.avgHours)}</b> 小時｜狀態：<b>${escapeHtml(self.gearStatus)}</b>
+            <strong>【第七條：年度裝備補助資格檢核（${escapeHtml(activeYear)} 年度）】</strong>（入隊年月：${escapeHtml(self.joinYearMonth)}）<br>
+            您的該年度月平均：<b>${escapeHtml(self.avgHours)}</b> 小時｜狀態：<b>${escapeHtml(self.gearStatus)}</b>
           </div>
         `;
       }
@@ -1374,7 +1733,7 @@
           <td><b>${escapeHtml(row.name)}</b></td>
           <td>${statusCell}</td>
           <td>${escapeHtml(row.joinYearMonth)}</td>
-          ${row.months.map(m => `<td style="color:${m > 0 && m < 4 ? '#d84315' : '#222'}">${escapeHtml(m)}</td>`).join("")}
+          ${row.months.map(m => `<td style="color:${m > 0 && m < 4 ? '#fb923c' : '#e2e8f0'}">${escapeHtml(m)}</td>`).join("")}
           <td><b>${escapeHtml(row.totalHours)}</b></td>
           <td><b>${escapeHtml(row.avgHours)}</b></td>
           <td><span class="${isGearOk ? 'badge-ok' : 'badge-warn'}">${escapeHtml(row.gearStatus)}</span></td>
