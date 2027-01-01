@@ -12,7 +12,7 @@
     .card { max-width: 1080px; margin: 0 auto 16px; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
     h2 { margin-top: 0; color: #b71c1c; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
     h3 { margin-top: 0; color: #333; font-size: 18px; }
-    input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; }
+    input, select { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; background: #fff; }
     button { padding: 12px 16px; border-radius: 8px; border: none; color: #fff; font-weight: bold; cursor: pointer; font-size: 16px; transition: opacity 0.2s; }
     button:hover { opacity: 0.9; }
     button:disabled { background: #9e9e9e !important; cursor: not-allowed; opacity: 0.65; }
@@ -167,6 +167,45 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* 幹部專屬：人員名單線上管理面板 */
+    .admin-manage-panel {
+      background: #eef4fb;
+      border: 1px solid #90caf9;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .admin-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .admin-title { font-weight: bold; color: #0d47a1; font-size: 16px; }
+    .btn-toggle-admin { background: #1565c0; font-size: 14px; padding: 8px 14px; }
+    .admin-form-box {
+      background: #fff;
+      border: 1px solid #bbdefb;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .admin-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .form-field label { display: block; font-size: 13px; font-weight: bold; color: #37474f; margin-bottom: 2px; }
+    .form-field input, .form-field select { margin: 4px 0; padding: 10px; font-size: 15px; }
+    .admin-form-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .btn-save-user { background: #2e7d32; padding: 10px 18px; font-size: 15px; }
+    .btn-cancel-edit { background: #757575; padding: 10px 16px; font-size: 15px; }
+    .btn-sm-edit { background: #0277bd; padding: 5px 10px; font-size: 13px; margin-right: 4px; }
+    .btn-sm-del { background: #c62828; padding: 5px 10px; font-size: 13px; }
+    .admin-table th { background: #1565c0; }
+
     .alert { padding: 14px; border-radius: 8px; margin: 10px 0; font-size: 14px; line-height: 1.6; }
     .alert-warn { background: #fff3e0; border-left: 5px solid #ef6c00; color: #e65100; }
     .alert-ok { background: #e8f5e9; border-left: 5px solid #2e7d32; color: #1b5e20; }
@@ -253,6 +292,55 @@
       <div id="leaderActiveList" class="active-grid"></div>
     </div>
 
+    <!-- 幹部專屬：人員名單線上新增 / 修改 / 刪除管理面板 -->
+    <div id="adminManagePanel" class="admin-manage-panel hidden">
+      <div class="admin-header-bar">
+        <span class="admin-title">幹部人員名單管理（新增 / 修改 / 刪除）</span>
+        <button id="btnToggleAdmin" class="btn-toggle-admin" onclick="toggleAdminBody()">展開人員管理</button>
+      </div>
+
+      <div id="adminManageBody" class="hidden">
+        <div class="admin-form-box">
+          <div style="font-weight: bold; color: #1565c0; margin-bottom: 8px;" id="adminFormTitle">新增人員資料</div>
+          <div class="admin-form-grid">
+            <div class="form-field">
+              <label for="mAccount">登入帳號（英數字）</label>
+              <input type="text" id="mAccount" placeholder="例如：user08" maxlength="32">
+            </div>
+            <div class="form-field">
+              <label for="mName">隊員姓名</label>
+              <input type="text" id="mName" placeholder="請輸入姓名" maxlength="32">
+            </div>
+            <div class="form-field">
+              <label for="mRole">職別 / 身份</label>
+              <select id="mRole">
+                <option value="隊員">隊員</option>
+                <option value="副小隊長">副小隊長</option>
+                <option value="小隊長">小隊長</option>
+                <option value="副分隊長">副分隊長</option>
+                <option value="分隊長">分隊長</option>
+                <option value="管理員">管理員</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="mJoinYM">入隊年月（YYYY:MM）</label>
+              <input type="text" id="mJoinYM" placeholder="例如：2027:01" maxlength="16">
+            </div>
+            <div class="form-field">
+              <label for="mPassword" id="mPasswordLabel">初始密碼（至少 4 碼）</label>
+              <input type="password" id="mPassword" placeholder="輸入密碼" maxlength="64">
+            </div>
+          </div>
+          <div class="admin-form-actions">
+            <button id="btnSaveUser" class="btn-save-user" onclick="submitUserForm()">確認新增人員</button>
+            <button id="btnCancelEdit" class="btn-cancel-edit hidden" onclick="resetUserForm()">取消修改（切回新增）</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" id="adminUserTableWrap"></div>
+      </div>
+    </div>
+
     <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
     <h3><span id="statsSectionTitle">協勤時數與補助資格檢核</span>（<span id="currentYearLabel"></span> 年度）</h3>
     <div id="ruleNotice"></div>
@@ -271,6 +359,8 @@
     let autoRefreshInterval = null;
     let activeCheckInDate = null;
     let currentDashboardRows = [];
+    let currentManageUsers = [];
+    let editingAccount = null;
     let isBusy = false;
 
     function escapeHtml(str) {
@@ -304,6 +394,8 @@
       document.getElementById("loadingBar").classList.toggle("hidden", !isLoading);
       document.getElementById("loginLoading").classList.toggle("hidden", !isLoading);
       document.getElementById("loginBtn").disabled = isLoading;
+      const saveBtn = document.getElementById("btnSaveUser");
+      if (saveBtn) saveBtn.disabled = isLoading;
       if (isLoading) {
         document.getElementById("btnIn").disabled = true;
         document.getElementById("btnOut").disabled = true;
@@ -474,11 +566,12 @@
       if (res.status === "success" && res.token) {
         currentUser = res.user;
         sessionToken = res.token;
+        resetUserForm();
         const canViewAll = res.isLeader || isLeader(currentUser.role);
         document.getElementById("loginBox").classList.add("hidden");
         document.getElementById("mainBox").classList.remove("hidden");
         document.getElementById("welcomeTitle").innerText = `${currentUser.name}（${currentUser.role}）`;
-        document.getElementById("userMeta").innerText = `帳號：${currentUser.account} ｜ 入隊年月：${currentUser.joinYearMonth || "未設定"}${canViewAll ? " ｜ 權限：幹部全隊檢視" : ""}`;
+        document.getElementById("userMeta").innerText = `帳號：${currentUser.account} ｜ 入隊年月：${currentUser.joinYearMonth || "未設定"}${canViewAll ? " ｜ 權限：幹部全隊檢視與人員管理" : ""}`;
         document.getElementById("statsSectionTitle").innerText = canViewAll ? "全隊協勤時數與補助資格檢核" : "個人協勤時數與補助資格檢核";
 
         renderDashboard(res);
@@ -495,10 +588,15 @@
       activeCheckInDate = null;
       currentUser = null;
       sessionToken = "";
+      currentManageUsers = [];
+      resetUserForm();
       document.getElementById("account").value = "";
       document.getElementById("password").value = "";
       document.getElementById("activeDutyBox").classList.add("hidden");
       document.getElementById("leaderActivePanel").classList.add("hidden");
+      document.getElementById("adminManagePanel").classList.add("hidden");
+      document.getElementById("adminManageBody").classList.add("hidden");
+      document.getElementById("btnToggleAdmin").innerText = "展開人員管理";
       document.getElementById("mainBox").classList.add("hidden");
       document.getElementById("loginBox").classList.remove("hidden");
 
@@ -538,16 +636,183 @@
       }
     }
 
+    // === 幹部人員名單管理操作 ===
+    function toggleAdminBody() {
+      const body = document.getElementById("adminManageBody");
+      const btn = document.getElementById("btnToggleAdmin");
+      const isHidden = body.classList.contains("hidden");
+      body.classList.toggle("hidden", !isHidden);
+      btn.innerText = isHidden ? "收合人員管理" : "展開人員管理";
+    }
+
+    function startEditUser(acc) {
+      const target = currentManageUsers.find(u => u.account === acc);
+      if (!target) return;
+
+      editingAccount = target.account;
+      document.getElementById("adminFormTitle").innerText = `修改人員資料（帳號：${target.account}）`;
+      const accInput = document.getElementById("mAccount");
+      accInput.value = target.account;
+      accInput.disabled = true;
+      document.getElementById("mName").value = target.name;
+
+      const roleSelect = document.getElementById("mRole");
+      const hasOption = Array.from(roleSelect.options).some(opt => opt.value === target.role);
+      if (!hasOption && target.role) {
+        const opt = document.createElement("option");
+        opt.value = target.role;
+        opt.textContent = target.role;
+        roleSelect.appendChild(opt);
+      }
+      roleSelect.value = target.role || "隊員";
+
+      document.getElementById("mJoinYM").value = target.joinYearMonth || "";
+      document.getElementById("mPassword").value = "";
+      document.getElementById("mPasswordLabel").innerText = "重設密碼（不修改請留空）";
+      document.getElementById("btnSaveUser").innerText = "儲存修改";
+      document.getElementById("btnCancelEdit").classList.remove("hidden");
+      document.getElementById("adminManageBody").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function resetUserForm() {
+      editingAccount = null;
+      document.getElementById("adminFormTitle").innerText = "新增人員資料";
+      const accInput = document.getElementById("mAccount");
+      accInput.value = "";
+      accInput.disabled = false;
+      document.getElementById("mName").value = "";
+      document.getElementById("mRole").value = "隊員";
+      document.getElementById("mJoinYM").value = "";
+      document.getElementById("mPassword").value = "";
+      document.getElementById("mPasswordLabel").innerText = "初始密碼（至少 4 碼）";
+      document.getElementById("btnSaveUser").innerText = "確認新增人員";
+      document.getElementById("btnCancelEdit").classList.add("hidden");
+    }
+
+    async function submitUserForm() {
+      if (!sessionToken) return;
+      const targetAccount = document.getElementById("mAccount").value.trim();
+      const targetName = document.getElementById("mName").value.trim();
+      const targetRole = document.getElementById("mRole").value;
+      const targetJoinYearMonth = document.getElementById("mJoinYM").value.trim();
+      const targetPassword = document.getElementById("mPassword").value.trim();
+
+      if (!targetAccount || !targetName) {
+        alert("請填寫帳號與姓名！");
+        return;
+      }
+
+      if (!editingAccount && !targetPassword) {
+        alert("新增人員時請設定初始密碼（至少 4 碼）！");
+        return;
+      }
+
+      if (targetPassword && targetPassword.length < 4) {
+        alert("密碼長度至少需 4 碼以上！");
+        return;
+      }
+
+      const action = editingAccount ? "admin_update_user" : "admin_add_user";
+      const res = await callApi({
+        action,
+        token: sessionToken,
+        targetAccount,
+        targetName,
+        targetRole,
+        targetJoinYearMonth,
+        targetPassword
+      });
+
+      if (res.status === "unauthorized") {
+        alert(res.message);
+        logout(true);
+        return;
+      }
+
+      if (res.status === "success") {
+        resetUserForm();
+        renderDashboard(res);
+        updateSyncTimestamp();
+        alert(res.message);
+      } else {
+        alert(res.message || "操作失敗，請確認欄位內容！");
+      }
+    }
+
+    async function deleteUserRecord(acc, name) {
+      if (!sessionToken) return;
+      if (!confirm(`確定要從人員名單中刪除「${name}（帳號：${acc}）」嗎？\n（註：該員過去的簽到退歷史明細仍會保留，但無法再登入系統。）`)) {
+        return;
+      }
+
+      const res = await callApi({
+        action: "admin_delete_user",
+        token: sessionToken,
+        targetAccount: acc
+      });
+
+      if (res.status === "unauthorized") {
+        alert(res.message);
+        logout(true);
+        return;
+      }
+
+      if (res.status === "success") {
+        if (editingAccount === acc) resetUserForm();
+        renderDashboard(res);
+        updateSyncTimestamp();
+        alert(res.message);
+      } else {
+        alert(res.message || "刪除失敗！");
+      }
+    }
+
+    function renderManageUsersTable() {
+      const wrap = document.getElementById("adminUserTableWrap");
+      if (!wrap) return;
+
+      if (!currentManageUsers || currentManageUsers.length === 0) {
+        wrap.innerHTML = `<div style="padding: 12px; color: #666;">目前尚無人員資料</div>`;
+        return;
+      }
+
+      let html = `<table class="admin-table"><thead><tr>
+        <th>序號</th><th>登入帳號</th><th>姓名</th><th>職別 / 身份</th><th>入隊年月</th><th>操作</th>
+      </tr></thead><tbody>`;
+
+      currentManageUsers.forEach((u, idx) => {
+        const delBtn = u.isSelf
+          ? `<span style="color:#888; font-size:12px;">（目前登入中）</span>`
+          : `<button class="btn-sm-del" onclick="deleteUserRecord('${escapeHtml(u.account)}', '${escapeHtml(u.name)}')">刪除</button>`;
+
+        html += `<tr>
+          <td>${idx + 1}</td>
+          <td><b>${escapeHtml(u.account)}</b></td>
+          <td>${escapeHtml(u.name)}</td>
+          <td>${escapeHtml(u.role)}</td>
+          <td>${escapeHtml(u.joinYearMonth || "未填寫")}</td>
+          <td>
+            <button class="btn-sm-edit" onclick="startEditUser('${escapeHtml(u.account)}')">修改</button>
+            ${delBtn}
+          </td>
+        </tr>`;
+      });
+
+      html += `</tbody></table>`;
+      wrap.innerHTML = html;
+    }
+
     function renderDashboard(res) {
       if (res.user) {
         currentUser = res.user;
       }
       currentDashboardRows = res.data || [];
+      currentManageUsers = res.manageUsers || [];
       const canViewAll = res.isLeader || isLeader(currentUser.role);
       const activeYear = res.systemYear || new Date().getFullYear();
       document.getElementById("currentYearLabel").innerText = activeYear;
       document.getElementById("welcomeTitle").innerText = `${currentUser.name}（${currentUser.role}）`;
-      document.getElementById("userMeta").innerText = `帳號：${currentUser.account} ｜ 入隊年月：${currentUser.joinYearMonth || "未設定"}${canViewAll ? " ｜ 權限：幹部全隊檢視" : ""}`;
+      document.getElementById("userMeta").innerText = `帳號：${currentUser.account} ｜ 入隊年月：${currentUser.joinYearMonth || "未設定"}${canViewAll ? " ｜ 權限：幹部全隊檢視與人員管理" : ""}`;
       document.getElementById("statsSectionTitle").innerText = canViewAll ? "全隊協勤時數與補助資格檢核" : "個人協勤時數與補助資格檢核";
 
       if (res.activeSession && res.activeSession.checkInTime) {
@@ -561,8 +826,12 @@
       updatePunchButtons();
 
       const leaderPanel = document.getElementById("leaderActivePanel");
+      const adminPanel = document.getElementById("adminManagePanel");
       if (canViewAll) {
         leaderPanel.classList.remove("hidden");
+        adminPanel.classList.remove("hidden");
+        renderManageUsersTable();
+
         const activeList = res.allActiveSessions || [];
         document.getElementById("leaderActiveTitle").innerText = `目前全隊協勤中人員（${activeList.length} 人）`;
         if (activeList.length === 0) {
@@ -578,6 +847,7 @@
         }
       } else {
         leaderPanel.classList.add("hidden");
+        adminPanel.classList.add("hidden");
       }
 
       const self = currentDashboardRows.find(d => d.isSelf) || currentDashboardRows[0];
